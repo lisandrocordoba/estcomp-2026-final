@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan 7 días · Final Estadística Computacional 2026 (FCEyN–UBA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F2EC; --surface:#FCFBF8; --ink:#141B2D; --muted:#525B6E; --rule:#D4D0C5;
+  --p1:#0F5C75; --p2:#9E3342; --p3:#8A5600; --p4:#2D6A4F;
+  --p1s:#D8ECF2; --p2s:#F4DCE0; --p3s:#F4E7CC; --p4s:#D7EDE2;
+  --good:#2D6A4F; --bad:#9E3342;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Space Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141F; --surface:#181E2E; --ink:#E8EBF2; --muted:#98A2B8; --rule:#2B3348;
+    --p1:#5FB8D6; --p2:#E88392; --p3:#E3B052; --p4:#6EC49A;
+    --p1s:#142B38; --p2s:#361C22; --p3s:#342812; --p4s:#163024;
+    --good:#6EC49A; --bad:#E88392;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141F; --surface:#181E2E; --ink:#E8EBF2; --muted:#98A2B8; --rule:#2B3348;
+  --p1:#5FB8D6; --p2:#E88392; --p3:#E3B052; --p4:#6EC49A;
+  --p1s:#142B38; --p2s:#361C22; --p3s:#342812; --p4s:#163024;
+  --good:#6EC49A; --bad:#E88392;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.06rem;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--sans);line-height:1.15;margin:0}
+p{margin:0 0 .9em}
+a{color:var(--p1);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--p1);outline-offset:2px;border-radius:4px}
+
+.wrap{max-width:72rem;margin:0 auto;padding:1.2rem clamp(1.1rem,4vw,3rem) 3rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.4rem;font-family:var(--sans)}
+.pill{font-size:.82rem;font-weight:600;padding:.28rem .75rem;border-radius:99px;background:var(--p2s);color:var(--p2)}
+.btn{font-family:var(--sans);font-weight:600;font-size:.84rem;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:99px;padding:.35rem .85rem;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+
+header.hero{border-bottom:2px solid var(--ink);padding-bottom:1.6rem;margin-bottom:1.8rem}
+.eyebrow{font-family:var(--sans);font-size:.84rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--p1);margin-bottom:.5rem}
+header h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:700;letter-spacing:-.035em;max-width:16ch}
+.lede{font-size:clamp(1.08rem,2vw,1.28rem);max-width:56ch;margin-top:.85rem;color:var(--ink)}
+
+.progress-card{margin-top:1.3rem;background:var(--surface);border:1.5px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--sans)}
+.bar-wrap{flex:1 1 16rem;max-width:28rem}
+.bar-track{height:.65rem;background:var(--bg);border-radius:99px;border:1px solid var(--rule);overflow:hidden;margin-top:.35rem}
+.bar-fill{height:100%;width:0%;background:var(--good);transition:width .25s ease}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19.5rem,1fr));gap:1rem;margin-top:1.4rem}
+.mod{background:var(--surface);border:1.5px solid var(--rule);border-radius:12px;padding:1.1rem 1.15rem;display:flex;flex-direction:column;justify-content:space-between;gap:.8rem}
+.mod.ready{border-color:var(--p1);box-shadow:0 2px 10px rgba(15,92,117,.08)}
+.mod-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.8rem}
+.day{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.status{font-weight:700;border-radius:99px;padding:.15rem .55rem}
+.status.ok{background:var(--p4s);color:var(--good)}
+.status.soon{background:var(--bg);color:var(--muted);border:1px solid var(--rule)}
+.mod h2{font-size:1.18rem;margin:.35rem 0 .4rem}
+.mod p.desc{font-size:.94rem;color:var(--muted);margin:0}
+.mod .src{font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-top:.55rem}
+.mod-foot{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding-top:.7rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.86rem}
+.cta{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;text-decoration:none;background:var(--p1);color:var(--surface);padding:.42rem .9rem;border-radius:99px}
+.cta:hover{opacity:.92}
+
+.radar{margin-top:2.2rem;background:var(--surface);border:1.5px solid var(--p3);border-radius:12px;padding:1.25rem 1.35rem}
+.radar h2{font-size:1.3rem;color:var(--p3);margin-bottom:.4rem}
+.radar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.85rem;margin-top:.9rem}
+.trap{background:var(--bg);border-radius:8px;padding:.8rem .9rem;border-left:3px solid var(--p3)}
+.trap h3{font-size:.98rem;margin-bottom:.25rem}
+.trap p{font-size:.89rem;color:var(--muted);margin:0}
+
+footer{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.84rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="pill">Meta: Final Lunes 22 · Orientación teórico-conceptual</span>
+    <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Modo oscuro</button>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Estadística Computacional 2026 · DC–FCEyN–UBA</div>
+    <h1>Hoja de ruta de 7 días al final</h1>
+    <p class="lede">Tablero maestro que integra las clases 1–19 (incluida Clase 16 de chequeo en regresión y permutaciones), las guías 0–6, el TP y los objetivos oficiales de la cátedra en módulos visuales autocontenidos.</p>
+
+    <div class="progress-card">
+      <div>
+        <strong style="font-size:1.05rem">Progreso total del estudio</strong>
+        <div id="global-stats" style="font-size:.88rem;color:var(--muted);margin-top:.15rem">Cargando avance…</div>
+      </div>
+      <div class="bar-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)">
+          <span>Módulos listos y conceptos marcados</span>
+          <span id="global-pct">0%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="global-fill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="mods-title">
+    <h2 id="mods-title" style="font-size:1.35rem">Plan modular por día</h2>
+    <div class="grid" id="mod-grid">
+
+      <article class="mod ready" data-key="estcomp-m1-progreso-v1" data-total="12">
+        <div>
+          <div class="mod-head"><span class="day">Día 1 · Lun 14</span><span class="status ok">Disponible</span></div>
+          <h2>1. Probabilidad y Variables Aleatorias</h2>
+          <p class="desc">Espacio muestral y σ-álgebra, Boole/Bonferroni, Bayes y tasa base, independencia de pares vs. mutua, FDA mixtas, momentos, familias discretas/continuas, Cauchy y transformaciones.</p>
+          <p class="src">Fuentes: Clases 1–5 · Guías 1–2 · Resumen · Objetivos</p>
+        </div>
+        <div class="mod-foot">
+          <span class="mod-prog">0 / 12 estudiados</span>
+          <a class="cta" href="modulo-1-probabilidad-y-va.html">Abrir guía visual →</a>
+        </div>
+      </article>
+
+      <article class="mod" data-key="estcomp-m2-progreso-v1" data-total="0">
+        <div>
+          <div class="mod-head"><span class="day">Día 2 · Mar 15</span><span class="status soon">Próximo</span></div>
+          <h2>2. Conjuntas, Muestras y Teoremas Límite</h2>
+          <p class="desc">Vectores aleatorios, marginales y condicionales, esperanza total, covarianza vs. independencia, estadísticos (X̄, S²), Chebyshev, convergencias, LGN y hipótesis finas del TCL.</p>
+          <p class="src">Fuentes: Clases 6–8a · Guía 3</p>
+        </div>
+        <div class="mod-foot">
+          <span class="mod-prog">Pendiente de generación</span>
+        </div>
+      </article>
+
+      <article class="mod" data-key="estcomp-m3-progreso-v1" data-total="0">
+        <div>
+          <div class="mod-head"><span class="day">Día 3 · Mié 16</span><span class="status soon">Próximo</span></div>
+          <h2>3. Estimación Puntual e Intervalos de Confianza</h2>
+          <p class="desc">EMM y EMV (incluso con soporte dependiente de θ), sesgo–varianza–ECM, distribuciones χ², t y F, pivotes, IC exactos vs. asintóticos y tamaño muestral.</p>
+          <p class="src">Fuentes: Clases 8b–9 · Guía 4</p>
+        </div>
+        <div class="mod-foot">
+          <span class="mod-prog">Pendiente de generación</span>
+        </div>
+      </article>
+
+      <article class="mod" data-key="estcomp-m4-progreso-v1" data-total="0">
+        <div>
+          <div class="mod-head"><span class="day">Día 4 · Jue 17</span><span class="status soon">Próximo</span></div>
+          <h2>4. Contraste de Hipótesis y Diseño Experimental</h2>
+          <p class="desc">H₀/H₁, p-valor e interpretaciones erróneas, Errores Tipo I/II, potencia, dualidad IC–test, proporciones y medias, FWER, Bonferroni, FDR, confusión, RCT vs. observacional y pseudo-réplicas.</p>
+          <p class="src">Fuentes: Clases 10–11 · Guía 5 · Objetivos</p>
+        </div>
+        <div class="mod-foot">
+          <span class="mod-prog">Pendiente de generación</span>
+        </div>
+      </article>
+
+      <article class="mod" data-key="estcomp-m5-progreso-v1" data-total="0">
+        <div>
+          <div class="mod-head"><span class="day">Día 5 · Vie 18</span><span class="status soon">Próximo</span></div>
+          <h2>5. Regresión, ANOVA, Logística y GLM</h2>
+          <p class="desc">MCO vs. EMV, modelo normal condicional (Teo. 11.3.3), SST/R²/F=t², chequeo de supuestos (Clase 16a + Anscombe), ANOVA de una vía, logit/odds/Wald/LRT y los 3 componentes de un GLM.</p>
+          <p class="src">Fuentes: Clases 12–15a, 16a · Guía 6</p>
+        </div>
+        <div class="mod-foot">
+          <span class="mod-prog">Pendiente de generación</span>
+        </div>
+      </article>
+
+      <article class="mod" data-key="estcomp-m6-progreso-v1" data-total="0">
+        <div>
+          <div class="mod-head"><span class="day">Día 6 · Sáb 19</span><span class="status soon">Próximo</span></div>
+          <h2>6. Bootstrap, Permutaciones, Clasificación y CV</h2>
+          <p class="desc">Bootstrap percentil vs. Clopper–Pearson, consistencia de Dasgupta (y Cauchy), tests de permutaciones (Clase 16b) y nivel de aleatorización, métricas binarias/ROC, leakage, Bengio–Grandvalet y Bates–Hastie–Tibshirani.</p>
+          <p class="src">Fuentes: Clases 15b, 16b, 17–18 · Objetivos</p>
+        </div>
+        <div class="mod-foot">
+          <span class="mod-prog">Pendiente de generación</span>
+        </div>
+      </article>
+
+      <article class="mod" data-key="estcomp-m7-progreso-v1" data-total="0">
+        <div>
+          <div class="mod-head"><span class="day">Día 7 · Dom 20–21</span><span class="status soon">Próximo</span></div>
+          <h2>7. Estimación Bayesiana + Simulacro Integral</h2>
+          <p class="desc">Frecuentista vs. Bayesiano, conjugación Beta–Binomial, priors no informativas (uniforme vs. Jeffreys en pendientes), HDI vs. IC, actualización secuencial y examen simulacro completo.</p>
+          <p class="src">Fuentes: Clase 19 · Repaso transversal TP + Objetivos</p>
+        </div>
+        <div class="mod-foot">
+          <span class="mod-prog">Pendiente de generación</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="radar" aria-labelledby="radar-title">
+    <h2 id="radar-title">Radar del profesor · Las 5 familias de preguntas trampa del final</h2>
+    <p style="font-size:.96rem;margin-bottom:.2rem">En cada módulo vas a entrenar especialmente estas cinco preguntas transversales que suelen decidir un final teórico-conceptual:</p>
+    <div class="radar-grid">
+      <div class="trap">
+        <h3>1. Hipótesis ocultas</h3>
+        <p>¿El resultado sigue valiendo sin independencia, sin varianza finita, sin homocedasticidad o si las muestras no son idénticamente distribuidas? (Ej.: TCL clásico vs. Lindeberg–Feller).</p>
+      </div>
+      <div class="trap">
+        <h3>2. Casos borde y colas pesadas</h3>
+        <p>Cauchy rompe LGN, TCL y Bootstrap; en muestras chicas falla Wald en extremos y el intervalo t subcubre bajo asimetría (como Q₁₀₀ en el TP).</p>
+      </div>
+      <div class="trap">
+        <h3>3. Parametrizaciones cambiadas</h3>
+        <p>Tasa λ vs. escala β = 1/λ en Exponencial y Gamma; ensayos vs. fracasos en Binomial Negativa; varianza σ² vs. desvío σ en Normal.</p>
+      </div>
+      <div class="trap">
+        <h3>4. Exacto vs. asintótico</h3>
+        <p>Qué vale para todo n bajo normalidad exacta (pivotes t y χ², test F) frente a qué solo vale en el límite por TCL + Slutsky (IC z asintótico, Wald, LRT).</p>
+      </div>
+      <div class="trap">
+        <h3>5. Diseño, confusión y dependencia</h3>
+        <p>Pseudo-réplicas, confusores, datos apareados vs. independientes, FWER sin corregir y fugas temporales o entre folds en validación cruzada.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Tablero de preparación para el final del lunes 22 de diciembre de 2026 · Estadística Computacional (DC–FCEyN–UBA). Guardado local automático por módulo.</footer>
+</div>
+
+<script>
+(function(){
+  var THEME_KEY='estcomp-theme-v1';
+  var tbtn=document.getElementById('theme-toggle');
+  function applyTheme(th){
+    if(th==='dark'||th==='light') document.documentElement.setAttribute('data-theme',th);
+    else document.documentElement.removeAttribute('data-theme');
+    if(tbtn){
+      var isDark=th==='dark'||(!th&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      tbtn.textContent=isDark?'Modo claro':'Modo oscuro';
+      tbtn.setAttribute('aria-pressed',isDark?'true':'false');
+    }
+  }
+  applyTheme((function(){try{return localStorage.getItem(THEME_KEY);}catch(e){return null;}})());
+  if(tbtn){
+    tbtn.addEventListener('click',function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      var sysDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next=(cur==='dark'||(!cur&&sysDark))?'light':'dark';
+      try{localStorage.setItem(THEME_KEY,next);}catch(e){}
+      applyTheme(next);
+    });
+  }
+
+  function load(k){ try{ var r=localStorage.getItem(k); return r?JSON.parse(r):null; }catch(e){ return null; } }
+  var totalConcepts=0, doneConcepts=0, readyMods=0;
+  document.querySelectorAll('.mod').forEach(function(card){
+    var key=card.dataset.key, tot=parseInt(card.dataset.total,10)||0;
+    if(tot>0){
+      readyMods++;
+      totalConcepts+=tot;
+      var obj=load(key)||{}, cnt=0;
+      Object.keys(obj).forEach(function(k){ if(obj[k]) cnt++; });
+      cnt=Math.min(cnt,tot);
+      doneConcepts+=cnt;
+      var el=card.querySelector('.mod-prog');
+      if(el) el.textContent=cnt+' / '+tot+' estudiados';
+    }
+  });
+  var pct=totalConcepts>0?Math.round((doneConcepts/totalConcepts)*100):0;
+  document.getElementById('global-stats').textContent=readyMods+' de 7 módulos generados · '+doneConcepts+' de '+totalConcepts+' conceptos disponibles marcados';
+  document.getElementById('global-pct').textContent=pct+'%';
+  document.getElementById('global-fill').style.width=pct+'%';
+})();
+</script>
+</body>
+</html>
